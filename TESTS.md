@@ -31,3 +31,4 @@ Run individual suites with `npx tsx --test api.test.ts` or `npx tsx --test engin
 ## Live checks
 
 Run `node smoke.mjs` with Chrome installed to edit a synthetic workload at 390 px, reload, add Google, calculate and open the share URL in a clean context. It checks totals, width and the sample page. The post-deploy mobile job runs Lighthouse on the public URL and uploads its JSON. Read all three scores in the job summary. The audit reports variability rather than gating the release on a single measurement.
+The Gemini mock checks the request header, JSON mode, valid and invalid response handling, and shared quota with OpenAI.

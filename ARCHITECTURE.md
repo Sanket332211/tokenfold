@@ -5,7 +5,7 @@ flowchart LR
   U[Browser draft] --> M[Manual editor]
   U --> A[Express intake]
   A --> Q[SQLite quota]
-  Q --> L[OpenAI JSON]
+  Q --> L[Gemini or OpenAI JSON]
   L --> Z[Zod and inference flags]
   Z --> M
   M --> E[TypeScript engine]
@@ -34,3 +34,5 @@ A SQLite atomic increment reserves one of 90 global UTC daily slots before each 
 ## At 10,000 reports per day
 
 Average writes are modest at 0.116 reports per second. Bursts and image rendering matter first. Cache PNGs by immutable UUID at the CDN, move mail to a durable idempotent queue and index lead timestamps. Measure p95 generation and lock waits. Before adding a second region migrate snapshots and quotas together to shared Postgres with atomic reservations. Keep manual calculation independent of AI availability. Raise quota only after recomputing the worst-case daily bill.
+
+Gemini takes precedence when both keys exist. No cross-provider retry occurs. At [Gemini 3.1 Flash-Lite rates](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) checked 2026-12-19 ($0.25 per million text input and $1.50 output), the same conservative token envelope costs $0.0077 per call and $0.693 per 90 calls. Both paths share the same daily counter.

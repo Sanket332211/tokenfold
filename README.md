@@ -25,7 +25,7 @@ Open http://localhost:3000. The dev command builds once and starts the server. R
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set the values locally. Use `npm run build` then `node --env-file=.env --import tsx server.ts` to load that file. The normal start script reads exported environment variables.
+Copy `.env.example` to `.env` and set the values locally. Use `npm run build` then `node --env-file=.env --import tsx server.ts` to load that file. Both npm start and npm run dev automatically load .env when present. Exported settings take precedence. Open the port printed by the server.
 
 | Variable | Purpose |
 |---|---|
@@ -33,7 +33,8 @@ Copy `.env.example` to `.env` and set the values locally. Use `npm run build` th
 | PUBLIC_URL | Canonical HTTPS origin for report links, defaults to Render external URL or localhost |
 | DB_PATH | Writable persistent SQLite path, defaults to tokenfold.sqlite |
 | TRUST_PROXY | Set to 1 only with exactly one trusted reverse proxy that sets the client address |
-| OPENAI_API_KEY | Dedicated server key for optional intake |
+| GEMINI_API_KEY | Preferred server key for Gemini 3.1 Flash-Lite intake |
+| OPENAI_API_KEY | Alternative if Gemini is unset |
 | RESEND_API_KEY, MAIL_FROM | Resend key and sender on a verified domain |
 
 ## Deploy
@@ -51,3 +52,4 @@ For Pages choose GitHub Actions as the publishing source. Pushes to main publish
 5. Store immutable report snapshots separately from contacts so sharing a saved link cannot disclose a lead’s company.
 
 Read [architecture](ARCHITECTURE.md), [tests](TESTS.md), [prices](PRICING_SOURCES.md) and [tiers](MODEL_TIERS.md) before interpreting the estimate.
+

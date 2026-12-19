@@ -14,7 +14,7 @@ services:
         value: /var/data/tokenfold.sqlite
       - key: TRUST_PROXY
         value: "1"
-      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
       - key: RESEND_API_KEY
         sync: false

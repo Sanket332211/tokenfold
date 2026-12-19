@@ -56,7 +56,7 @@ writeFileSync("PRICING_SOURCES.md", prices);
 writeFileSync("MODEL_TIERS.md", grades);
 writeFileSync(
   "PROMPTS.md",
-  "# Intake contract\n\nThe Responses API receives this exact instructions string, including the generated schema. The input field is the user description verbatim. JSON object mode plus strict local validation rejects malformed numbers and unlisted names. No tools or follow-up.\n\n```text\n" +
+  "# Intake contract\n\nGemini generateContent uses systemInstruction and contents. OpenAI uses instructions and input. Both receive this exact instructions string, including the generated schema. The input field is the user description verbatim. JSON object mode plus strict local validation rejects malformed numbers and unlisted names. No tools or follow-up.\n\n```text\n" +
     prompt +
     "\n```\n\n## Design and failures\n\n“40k support chats and 200k nightly tags per month” needs two records. A single-line contract loses the task split. Explicit monthly units, separate jobs and inferred keys make the review editable. A guessed model can dominate the bill, so confirm before calculating. The inferred list is self-reported and can miss guesses. The local tests exercise fixtures, not a paid prompt experiment. Invalid output, timeout or exhausted quota leaves the draft intact.\n",
 );

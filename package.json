@@ -6,7 +6,7 @@
   "scripts": {
     "test": "tsx --test *.test.ts",
     "build": "vite build --base=./",
-    "start": "tsx server.ts",
+    "start": "node --env-file-if-exists=.env --import tsx server.ts",
     "dev": "npm run build && npm start",
     "lint": "eslint .",
     "check": "tsc"

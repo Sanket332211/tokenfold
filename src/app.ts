@@ -95,7 +95,7 @@ $("#sources").onclick = () =>
   );
 $("#faq").onclick = () =>
   modal(
-    "<h2>FAQ & privacy</h2><h3>Is my data stored?</h3><p>Drafts stay in this browser. Anyone with a report link can see workload details. The hosted server stores generated reports and saves contact details separately. Static mode encodes inputs in the link. AI mode sends the description to OpenAI when enabled. Never include secrets.</p><h3>How accurate is this?</h3><p>List-price estimates exclude existing discounts, tools, retries and taxes. Actual cache hits and token counts vary.</p><h3>Do I need a login?</h3>No.<h3>Can I mix providers?</h3>Yes, add up to eight workloads.<h3>Is a commitment required?</h3>No. The 20% scenario is optional.",
+    "<h2>FAQ & privacy</h2><h3>Is my data stored?</h3><p>Drafts stay in this browser. Anyone with a report link can see workload details. The hosted server stores generated reports and saves contact details separately. Static mode encodes inputs in the link. AI mode sends the description to Google Gemini or OpenAI when enabled. Never include secrets.</p><h3>How accurate is this?</h3><p>List-price estimates exclude existing discounts, tools, retries and taxes. Actual cache hits and token counts vary.</p><h3>Do I need a login?</h3>No.<h3>Can I mix providers?</h3>Yes, add up to eight workloads.<h3>Is a commitment required?</h3>No. The 20% scenario is optional.",
   );
 $("#sample").onclick = () => {
   location.href = root + "#sample";
@@ -407,3 +407,4 @@ async function start() {
 }
 window.onhashchange = start;
 start();
+

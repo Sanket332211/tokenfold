@@ -56,11 +56,48 @@ app.post("/api/intake", async (req, res) => {
     .safeParse(req.body);
   if (!parsed.success)
     return res.status(400).json({ error: "Use 5–1,200 characters." });
-  if (!env.OPENAI_API_KEY)
+  if (!env.GEMINI_API_KEY && !env.OPENAI_API_KEY)
     return res.status(503).json({ error: "AI intake is offline." });
   if (!reserve("ai:daily", 90, 86400000))
     return res.status(429).json({ error: "The daily AI budget is used up." });
   try {
+    if (env.GEMINI_API_KEY) {
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+        {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": env.GEMINI_API_KEY,
+            "Content-Type": "application/json",
+          },
+          signal: AbortSignal.timeout(12000),
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: prompt }] },
+            contents: [{ role: "user", parts: [{ text: parsed.data.text }] }],
+            generationConfig: {
+              maxOutputTokens: 1800,
+              responseMimeType: "application/json",
+            },
+          }),
+        },
+      );
+      if (!response.ok)
+        return res
+          .status(502)
+          .json({
+            error:
+              response.status === 429
+                ? "Gemini quota reached."
+                : "Gemini could not process this request.",
+          });
+      const candidate = (await response.json()).candidates?.[0];
+      if (candidate?.finishReason !== "STOP") throw Error();
+      const answer = candidate.content.parts
+        .filter((part: { thought?: boolean }) => !part.thought)
+        .map((part: { text: string }) => part.text)
+        .join("");
+      return res.json(intake.parse(JSON.parse(answer)));
+    }
     const result = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: {

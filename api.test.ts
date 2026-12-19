@@ -8,6 +8,7 @@ test("server contracts with isolated SQLite and mock provider responses", async 
     DB_PATH: ":memory:",
     TRUST_PROXY: "1",
     OPENAI_API_KEY: "fake",
+    GEMINI_API_KEY: "",
     RESEND_API_KEY: "fake",
     MAIL_FROM: "test@example.org",
     PUBLIC_URL: "https://example.org",
@@ -35,6 +36,21 @@ test("server contracts with isolated SQLite and mock provider responses", async 
       return Response.json({ id: "mock" });
     }
     calls++;
+    if (url.includes("generativelanguage.googleapis.com")) {
+      assert.equal(
+        new Headers(init.headers).get("x-goog-api-key"),
+        "mock-gemini",
+      );
+      assert.equal(
+        JSON.parse(String(init.body)).generationConfig.responseMimeType,
+        "application/json",
+      );
+      return Response.json({
+        candidates: [
+          { finishReason: "STOP", content: { parts: [{ text: output }] } },
+        ],
+      });
+    }
     return Response.json({
       output: [{ type: "message", content: [{ text: output }] }],
     });
@@ -74,9 +90,21 @@ test("server contracts with isolated SQLite and mock provider responses", async 
     assert.equal((await post("intake", { text: "test workload" })).status, 429);
     assert.equal(calls, 2);
   });
+  await t.test(
+    "Gemini validates responses and shares the daily budget",
+    async () => {
+      process.env.GEMINI_API_KEY = "mock-gemini";
+      const body = { text: "40k chats per month" };
+      assert.equal((await post("intake", body, "192.0.2.1")).status, 200);
+      const valid = output;
+      output = "{}";
+      assert.equal((await post("intake", body, "192.0.2.1")).status, 502);
+      output = valid;
+    },
+  );
   await t.test("daily budget stops even rotating IPs", async () => {
     assert.ok(Buffer.byteLength(prompt) + 4800 < 20000);
-    for (let i = 2; i < 90; i++)
+    for (let i = 4; i < 90; i++)
       assert.equal(
         (await post("intake", { text: "test workload" }, "192.0.2." + i))
           .status,
