@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.sqlite*
+.env*
+!.env.example
+brief.pdf
+form.html
+.tmp*
+*.log
+audit/
