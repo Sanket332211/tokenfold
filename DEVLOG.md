@@ -8,3 +8,5 @@ See [BUILD_LOG.md](BUILD_LOG.md) for dated work. All development so far happened
 - Verified the local application with Chrome. Captured the two-line report, input form, expanded comparisons and mobile layout.
 - Fixed a malformed heading string after formatting failed. Replaced a numeric DeepSeek fixture after the Mistral catalog expansion broke its assumption.
 - Added mock provider tests against SQLite. Recorded AI use and remaining evidence gaps in [RETRO.md](RETRO.md).
+
+- Validated Gemini extraction locally and on Vercel. Linked production-only private Blob storage, tested concurrency and switched the mobile audit target to Vercel. Bundled DM Sans after discovering that the cloud runtime returned a solid color card without system fonts.

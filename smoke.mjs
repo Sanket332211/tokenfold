@@ -4,7 +4,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(12000);
-  const url = "https://sanket332211.github.io/tokenfold/";
+  const url = "https://tokenfold-kappa.vercel.app/";
   await page.goto(url);
   assert.match(await page.locator(".big").innerText(), /4,320/);
   await page.locator("[name=requests]").fill("2000");
@@ -18,6 +18,7 @@ try {
     await page.evaluate(() => document.documentElement.scrollWidth),
     390,
   );
+  assert.match(page.url(), /[/]r[/][a-f0-9-]+$/);
   const shared = await browser.newPage();
   await shared.goto(page.url());
   await shared.locator(".totals").waitFor();

@@ -303,7 +303,7 @@ ${ai ? `<section class="card"><h2>Describe your workload</h2>${staticSite ? "<p>
   estimate();
   if (review) icons();
 }
-function results(r: Report, id?: string) {
+function results(r: Report & { mailEnabled?: boolean }, id?: string) {
   const high = r.saving > 1000,
     low = r.saving < 50;
   const parts = (["Switch", "Cache", "Batch", "Routing"] as const).map((k) => ({
@@ -338,7 +338,7 @@ ${r.rows
   )
   .join("")}</div>
 <aside><section class="card"><h2>${low ? "Already efficient" : high ? "Talk to Meterline" : "Save this report"}</h2><p>${low ? "Under $50 in monthly savings. A migration may cost more than it saves." : `A 20% Meterline commitment could save another ${usd(r.commit)}/month on the remaining bill. This is an illustrative discount.`}</p>
-${id ? `<form id="lead"><label>Email<input name="email" type="email" maxlength="254" required></label><details><summary>Optional details</summary><label>Company<input name="company" maxlength="80"></label><label>Role<input name="role" maxlength="60"></label><label>Monthly LLM spend<select name="band">${options(["", "Under $50", "$50–1k", "$1k–10k", "$10k+"], "")}</select></label></details>${high || low ? `<label><input type="checkbox" name="intent" value="${low ? "alerts" : "call"}"> ${low ? "Tell me when prices drop" : "Request a call with Meterline"}</label>` : ""}<button class="primary">${icon("mail")} Email my report</button><p role="status"></p></form>` : `<p>${staticSite ? "Static preview. Email and call requests require the server edition." : "This preview is link-only. Calculate from the editor for email options."}</p><button class="primary" id="copy">Save report link</button>`}
+${id ? `<form id="lead">${r.mailEnabled ? "" : "<p>Email delivery is off. Copy the link to keep your report. Contact details are optional and stored privately.</p>"}<label>Email<input name="email" type="email" maxlength="254" required></label><details><summary>Optional details</summary><label>Company<input name="company" maxlength="80"></label><label>Role<input name="role" maxlength="60"></label><label>Monthly LLM spend<select name="band">${options(["", "Under $50", "$50–1k", "$1k–10k", "$10k+"], "")}</select></label></details>${high || low ? `<label><input type="checkbox" name="intent" value="${low ? "alerts" : "call"}"> ${low ? "Tell me when prices drop" : "Request a call with Meterline"}</label>` : ""}<button class="primary">${r.mailEnabled ? icon("mail") + " Email my report" : "Save contact details"}</button><p role="status"></p></form>` : `<p>${staticSite ? "Static preview. Email and call requests require the server edition." : "This preview is link-only. Calculate from the editor for email options."}</p><button class="primary" id="copy">Save report link</button>`}
 </section><button class="data">View pricing data ↗</button></aside></div>`;
   $(".data").onclick = () => $("#sources").click();
   $("#share").onclick = async () => {
@@ -407,4 +407,3 @@ async function start() {
 }
 window.onhashchange = start;
 start();
-

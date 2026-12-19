@@ -31,8 +31,8 @@ Release reported as December 15. No project work preceded the December 19 sessio
 **Tomorrow:** No plan recorded.
 
 ## Day 5 — 2026-12-19
-**Hours worked:** Approximately 0.4 elapsed hours of AI-assisted build time. Personal hours unrecorded.  
-**Shipped today:** Built Tokenfold, published the calculator, captured a browser demo and added pricing, engine, API and CI checks.  
+**Hours worked:** Multiple AI-assisted sessions. Personal hours unrecorded.  
+**Shipped today:** Built Tokenfold, published the calculator, captured a browser demo and added pricing, engine, API and CI checks. Deployed the Node app to Vercel with private Blob storage and verified live Gemini extraction.  
 **Learned:** Catalog position is a fragile way to identify a provider fixture. The submission form also asks for DEVLOG.md.  
-**Stuck on:** Live Node hosting, API and email credentials, three real customer conversations and the elapsed commit window.  
+**Stuck on:** Email credentials, three real customer conversations and the elapsed commit window.  
 **Tomorrow:** Prioritize customer interviews and compare the results with their invoices if participants are available.

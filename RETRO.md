@@ -1,6 +1,6 @@
 # Retrospective
 
-This is a Codex-authored engineering retrospective on the recorded build session. The ratings are provisional project assessments. Personal reflections, interviews and live prompt experiments are still outstanding.
+This is a Codex-authored engineering retrospective on the recorded build session. The ratings are provisional project assessments. Personal reflections, interviews and controlled prompt comparisons are still outstanding.
 
 ## 1. The hardest bug
 
@@ -16,7 +16,7 @@ The original design treated every report as a server snapshot. That makes a fina
 
 The available deployment changed that decision. GitHub access was available, but a persistent Node host and mail credentials were missing. A server-only build would leave the entire reporting step unusable on the available public site. The implementation therefore gained a second path. It encodes validated workload fields in a URL fragment and runs the same cost function on the receiving browser.
 
-This choice preserves a useful calculator and a reproducible input set at a real cost. A catalog update can change a shared result. Social crawlers cannot read the fragment. The public preview explains the missing server features. For an actual launch the snapshot implementation should be the default, with static sharing retained as a fallback during outages.
+This choice preserves a useful calculator and a reproducible input set at a real cost. A catalog update can change a shared result. Social crawlers cannot read the fragment. The public preview explains the missing server features. After Vercel sign-in, production moved to the snapshot implementation with private Blob storage. Static sharing remains a fallback during outages.
 
 ## 3. Intake prompt and its limits
 
@@ -24,7 +24,7 @@ Consider the input “We handle 40k support chats a month and tag 200k tickets o
 
 The shipped instructions explicitly ask for separate records even when the model is shared. They cover shorthand quantities, monthly normalization, substitutions and inferred keys. The UI then pauses for confirmation. The schema tests show that two records survive and that an invented model fails validation. A mock server response also exercises the path from malformed output to an error.
 
-There was no live provider key during this session. The example is a design counterexample to a single-record contract. There is no observed early-model transcript to claim here. The next experiment should compare the short instruction and current prompt on a fixed set of mixed workloads, scoring line count, volume errors and missing inference flags separately. Save actual failures before revising the prompt.
+The initial build lacked a live key. After configuration, Gemini correctly returned separate chat and classification records with volumes of 40,000 and 200,000 in a live test. The example is a design counterexample to a single-record contract. There is no observed early-model transcript to claim here. The next experiment should compare the short instruction and current prompt on a fixed set of mixed workloads, scoring line count, volume errors and missing inference flags separately. Save actual failures before revising the prompt.
 
 ## 4. AI disclosure
 
@@ -39,7 +39,7 @@ The checks provide evidence about arithmetic, rendering and integration contract
 - **Discipline — 2/10.** Work began on December 19 after four inactive dates, leaving too few calendar days for the five-day commit requirement even with meaningful work every remaining day.
 - **Code quality — 7/10.** The shared engine, typed input boundary and reproducible tests make the arithmetic reviewable, while the large editor module and remaining positional sample references deserve a cleanup.
 - **Design sense — 8/10.** The interface puts an editable example and live baseline together, gives each line a consistent hierarchy and makes the optional discount visually separate from the main result.
-- **Problem-solving — 7/10.** A fallback keeps the public calculator usable without hosting credentials, and regression tests caught a catalog assumption, although live provider behavior remains unverified.
+- **Problem-solving — 7/10.** A fallback keeps the public calculator usable without hosting credentials, and regression tests caught a catalog assumption, although real email delivery remains unverified.
 - **Product thinking — 5/10.** The proposal names a specific buyer, explains the timing of a purchase and models contribution after technical savings, but the absence of customer interviews leaves the most important assumptions untested.
 
 The highest-value improvement would be watching an invoice owner try the calculator without coaching and comparing the baseline to their actual bill.

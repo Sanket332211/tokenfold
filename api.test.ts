@@ -69,6 +69,12 @@ test("server contracts with isolated SQLite and mock provider responses", async 
       assert.ok(message.includes("https://example.org/r/" + id));
       const shared = await (await request(base + "reports/" + id)).text();
       assert.ok(shared.includes(example.model));
+      const card = await request(base.replace("/api/", "/card/") + id + ".png");
+      assert.equal(card.headers.get("content-type"), "image/png");
+      assert.ok(
+        (await card.arrayBuffer()).byteLength > 10000,
+        "card should contain visible typography",
+      );
       assert.doesNotMatch(shared, /secretcorp|person@example/);
     },
   );

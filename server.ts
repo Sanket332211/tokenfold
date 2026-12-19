@@ -131,7 +131,11 @@ app.post("/api/reports", async (req, res) => {
 });
 app.get("/api/reports/:id", async (req, res) => {
   const data = await load(req.params.id);
-  if (data) res.json(data);
+  if (data)
+    res.json({
+      ...data,
+      mailEnabled: Boolean(env.RESEND_API_KEY && env.MAIL_FROM),
+    });
   else res.sendStatus(404);
 });
 const lead = z.strictObject({
@@ -184,13 +188,24 @@ app.post("/api/lead", async (req, res) => {
 app.get("/card/:id.png", async (req, res) => {
   const data = await load(req.params.id);
   if (!data) return res.sendStatus(404);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#092d2c"/><g font-family="Arial" fill="white"><text x="80" y="115" font-size="46">Tokenfold   /   Meterline</text><text x="80" y="350" font-size="88" fill="#79f2c4">$${Math.round(data.saving * 12).toLocaleString("en-US")}</text><text x="80" y="450" font-size="50">potential annual LLM savings</text></g></svg>`;
+  const value = Math.round(data.saving * 12).toLocaleString("en-US");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <rect width="1200" height="630" fill="#22221f"/>
+    <g fill="#ff6829" transform="translate(75 64) scale(1.8)"><path d="M1 10 18 1l17 9-17 9zM1 18l6-3 11 6 11-6 6 3-17 9zM1 26l6-3 11 6 11-6 6 3-17 9z"/></g>
+    <g font-family="DM Sans" fill="white">
+    <text x="160" y="113" font-size="50">Tokenfold</text>
+    <text x="1120" y="109" text-anchor="end" font-size="32" fill="#cccac4">by Meterline</text>
+    <text x="76" y="268" font-size="38">Potential annual LLM savings</text>
+    <text x="70" y="420" font-size="${Math.min(145, Math.floor(1640 / (value.length + 1)))}" fill="#ff8855">$${value}</text>
+    <path d="M80 489H1120" stroke="#575753" stroke-width="2"/>
+    <text x="80" y="560" font-size="30">Compare models, caching, batch pricing and routing</text>
+    </g></svg>`;
   res.type("png").send(
     new Resvg(svg, {
       font: {
-        fontFiles: [
-          "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-        ],
+        loadSystemFonts: false,
+        defaultFontFamily: "DM Sans",
+        fontFiles: ["fonts/DMSans.ttf"],
       },
     })
       .render()

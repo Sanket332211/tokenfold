@@ -21,7 +21,7 @@ Run `npm ci` and `npm test` on Node 22. The Node test runner uses tsx. No real A
 
 The server contracts suite uses an ephemeral port, in-memory SQLite and intercepted provider calls.
 
-1. A saved contact stays out of the public report. The simulated mail contains the correct report URL.
+1. A saved contact stays out of the public report. The simulated mail contains the correct report URL. The card must exceed a blank PNG size with system fonts disabled.
 2. Invalid JSON shape yields 502 and a valid inferred workload succeeds.
 3. Oversized text and hourly IP exhaustion stop before inference.
 4. Rotating IPs cannot exceed 90 daily reservations. The prompt size is bounded.

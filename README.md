@@ -2,11 +2,12 @@
 
 Tokenfold helps engineers and founders break a monthly LLM bill into workloads and compare changes before committing to a migration. It estimates model, caching, batch and routing savings for six providers and separates the fictional Meterline commitment from technical savings.
 
-[Live calculator](https://sanket332211.github.io/tokenfold/) · [Sample report](https://sanket332211.github.io/tokenfold/#sample) · [Demo video](https://raw.githubusercontent.com/Sanket332211/tokenfold/main/media/demo.mp4) · [Automated checks](https://github.com/Sanket332211/tokenfold/actions)
+[Live calculator](https://tokenfold-kappa.vercel.app/) · [Sample report](https://tokenfold-kappa.vercel.app/#sample) · [Demo video](https://raw.githubusercontent.com/Sanket332211/tokenfold/main/media/demo.mp4) · [Automated checks](https://github.com/Sanket332211/tokenfold/actions)
 
-**Deployment scope.** GitHub Pages runs the manual calculator and shareable workload fragments. The Node edition adds AI extraction, durable storage, email, unique snapshot links and dynamic preview cards. The demo shows the local server including its no-key fallback. A local Gemini request returned two validated workloads. Production AI and mail require host credentials. Customer research and multi-day history are incomplete.
+**Deployment scope.** Production runs on Vercel with Gemini intake, private Blob storage, shareable report snapshots and dynamic preview images. Email delivery requires Resend credentials and a verified sender. [GitHub Pages](https://sanket332211.github.io/tokenfold/) is a static fallback. Customer research and multi-day history remain incomplete.
 
 ![Workload editor with real-time spend](media/calculator.png)
+![Gemini review before calculation](media/review.png)
 ![Server report with optional email](media/report.png)
 ![Lever assumptions and model comparison](media/comparison.png)
 

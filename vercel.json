@@ -5,7 +5,7 @@
   "functions": {
     "api/index.ts": {
       "maxDuration": 30,
-      "includeFiles": "{dist/index.html,node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2}"
+      "includeFiles": "{dist/index.html,fonts/DMSans.ttf}"
     }
   },
   "rewrites": [

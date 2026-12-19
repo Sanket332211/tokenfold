@@ -47,7 +47,7 @@ jobs:
       - run: npm ci
       - name: Audit deployed mobile experience
         run: |
-          npx lighthouse https://sanket332211.github.io/tokenfold/ --only-categories=performance,accessibility,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=./audit.json --quiet
+          npx lighthouse https://tokenfold-kappa.vercel.app/ --only-categories=performance,accessibility,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=./audit.json --quiet
           node -e "const l=require('./audit.json'); if(l.runtimeError)throw Error(l.runtimeError.message); for(const c of Object.values(l.categories))console.log(c.id,Math.round(100*c.score))" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
