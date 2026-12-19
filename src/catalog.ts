@@ -38,6 +38,8 @@ export const models = [
   model("Google", "Gemini Neon", 3, 15, 0.15, "233222"),
   model("Google", "Gemini Helium", 1.5, 7.5, 0.075, "222222"),
   model("Google", "Gemini Hydrogen", 1.5, 7.5, 0.075, "222222"),
+  model("Mistral", "Mistral 5 Flash", 0.21, 0.6, 0.025, "222222"),
+  model("Mistral", "Mistral 5 Nano", 0.105, 0.3, 0.0125, "121111"),
   model("Mistral", "Mistral Large 4", 0.7, 2.1, 0.07, "222222"),
   model("Mistral", "Mistral Small 4", 0.15, 0.6, null, "122111"),
   model("Mistral", "Ministral 3B", 0.1, 0.1, null, "111111"),

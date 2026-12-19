@@ -663,3 +663,16 @@ footer span {
     font-size: 35px;
   }
 }
+.title {
+  margin-right: auto;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 600px) {
+  .hero em {
+    display: block;
+  }
+  .title {
+    font-size: 16px;
+  }
+}

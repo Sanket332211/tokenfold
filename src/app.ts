@@ -140,7 +140,7 @@ function row(l: Line, i: number) {
       t,
       `<output>${l[k]}%</output><input name="${k}" type="range" value="${l[k]}" style="--val:${l[k]}%">`,
     );
-  return `<section class="card line" data-index="${i}"><div class="row"><span class="number">${String(i + 1).padStart(2, "0")}</span><h3>Workload ${i + 1}</h3><button type="button" data-action="copy" aria-label="Duplicate workload ${i + 1}" title="Duplicate" ${lines.length === 8 ? "disabled" : ""}>${icon("copy")}</button><button type="button" data-action="remove" aria-label="Remove workload ${i + 1}" title="Remove" ${lines.length === 1 ? "disabled" : ""}>${icon("trash-2")}</button></div>
+  return `<section class="card line" data-index="${i}"><div class="row"><span class="number">${String(i + 1).padStart(2, "0")}</span><h2 class="title">Workload ${i + 1}</h2><button type="button" data-action="copy" aria-label="Duplicate workload ${i + 1}" title="Duplicate" ${lines.length === 8 ? "disabled" : ""}>${icon("copy")}</button><button type="button" data-action="remove" aria-label="Remove workload ${i + 1}" title="Remove" ${lines.length === 1 ? "disabled" : ""}>${icon("trash-2")}</button></div>
 <div class="grid">${select("provider", "Provider", providers, m.provider)}${select(
     "model",
     "Model",
@@ -155,7 +155,7 @@ function estimate() {
   const panel = $("#estimate");
   if (review || !$<HTMLFormElement>("#work").checkValidity()) {
     panel.innerHTML =
-      "<h3>Monthly estimate</h3><p>" +
+      "<h2 class="title">Monthly estimate</h2><p>" +
       (review
         ? "Review inferred values, then confirm to see prices."
         : "Complete all fields to update the estimate.") +
@@ -169,17 +169,17 @@ function estimate() {
     a += (m.input * l.input * l.requests) / 1e6;
     b += (m.output * l.output * l.requests) / 1e6;
   }
-  panel.innerHTML = `<div class="row">${icon("chart-no-axes-column")}<h3>Current spend</h3><small class="live">Live</small></div><div class="big">${usd(a + b)} <span>/ mo</span></div>
+  panel.innerHTML = `<div class="row">${icon("chart-no-axes-column")}<h2 class="title">Current spend</h2><small class="live">Live</small></div><div class="big">${usd(a + b)} <span>/ mo</span></div>
 <div class="bar"><div style="width:${(100 * a) / (a + b)}%"></div></div>
 <p class="row"><i class="dot"></i>Input tokens <b>${usd(a)}</b></p><p class="row"><i class="dot output"></i>Output tokens <b>${usd(b)}</b></p>
 <div class="annual row">Annual spend <b>${usd((a + b) * 12)}</b></div>`;
   icons();
 }
 function editor(ai = false, message = "") {
-  main.innerHTML = `<div class="hero"><div><strong class="eyebrow"><i></i> LLM COST OPTIMIZER</strong><h1>Find your <em>AI savings.</em></h1><p>Compare models, caching and batch pricing across six providers.</p></div><img src="./chips.svg" alt=""></div>
+  main.innerHTML = `<div class="hero"><div><strong class="eyebrow"><i></i> LLM COST OPTIMIZER</strong><h1>Find your <em>AI savings.</em></h1><p>Compare models, caching and batch pricing across six providers.</p></div><img fetchpriority="high" src="./chips.svg" alt=""></div>
 <div class="layout"><div><div class="tabs"><button id="manual" class="${!ai ? "active" : ""}">${icon("sliders-horizontal")} Manual entry</button><button id="ai" class="${ai ? "active" : ""}">${icon("sparkles")} Describe with AI</button><button id="reset">${icon("refresh-ccw")} Reset</button></div>
 <p id="notice" role="status"></p>
-${ai ? `<section class="card"><h2>Describe your workload</h2><p>Use rough numbers. Leave out customer data and secrets.</p><textarea aria-label="Workload description" maxlength="1200" placeholder="We run 40k support chats a month on GPT-6.2 Sol and tag 200k tickets overnight…"></textarea><button class="primary" id="extract">Extract workloads ${icon("sparkles")}</button></section>` : ""}
+${ai ? `<section class="card"><h2>Describe your workload</h2>${staticSite ? "<p>AI intake requires the server edition. Use manual entry on this preview.</p>" : ""}<p>Use rough numbers. Leave out customer data and secrets.</p><textarea aria-label="Workload description" maxlength="1200" placeholder="We run 40k support chats a month on GPT-6.2 Sol and tag 200k tickets overnight…"></textarea><button class="primary" id="extract" ${staticSite ? "disabled" : ""}>Extract workloads ${icon("sparkles")}</button></section>` : ""}
 <form id="work">${lines.map(row).join("")}<button type="button" class="add" ${lines.length === 8 ? "disabled" : ""}>${icon("plus")} Add workload</button></form></div>
 <aside><div class="card"><div id="estimate" aria-live="polite"></div><button class="primary" form="work">${review ? "Confirm estimates" : "Calculate savings"} ${icon("arrow-right")}</button><div class="muted">${icon("lock-keyhole")} No signup required</div></div>
 <button class="data">${icon("circle-help")} Pricing checked Dec 19, 2026</button></aside></div>`;
@@ -407,3 +407,4 @@ async function start() {
 }
 window.onhashchange = start;
 start();
+
