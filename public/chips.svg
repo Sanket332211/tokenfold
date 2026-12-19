@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 190" fill="none">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d8d5cf"/></pattern>
+<linearGradient id="side"><stop stop-color="#cccac7"/><stop offset=".5" stop-color="#e3e2dc"/><stop offset=".51" stop-color="#afada9"/><stop offset="1" stop-color="#d5d2cc"/></linearGradient>
+<linearGradient id="hot"><stop stop-color="#ff7739"/><stop offset=".5" stop-color="#ff6020"/><stop offset=".51" stop-color="#da3905"/><stop offset="1" stop-color="#f34e13"/></linearGradient>
+<linearGradient id="top" x2=".75" y2="1"><stop stop-color="#ffa96b"/><stop offset=".65" stop-color="#ff692d"/><stop offset="1" stop-color="#ff591b"/></linearGradient>
+<path id="face" d="M-74 -4 -9 -37Q0 -41 9 -37L74 -4Q82 0 74 5L9 38Q0 42 -9 38L-74 5Q-82 0 -74 -4Z"/>
+<path id="edge" d="M-78 0v12q0 3 5 6l64 33q9 4 18 0l64-33q5-3 5-6V0Z"/>
+<g id="chip"><use href="#edge" fill="url(#side)" stroke="#aaa8a3"/><use href="#face" fill="#fffefa" stroke="#ccc9c1"/><use href="#face" transform="scale(.86)" stroke="#eeeae3"/></g>
+<filter id="blur" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="430" height="190" fill="url(#dots)"/>
+<g stroke="#c4bfb8" stroke-width="1.3"><path d="M20 118l81-42 62 31m-98 32 79-41m-35 73 80-42m81-86 56 29 63-32M254 136l61 30 82-43M169 51l-50-26-47 24"/><path stroke="#fd6626" stroke-dasharray="5 4" d="M38 78l75 39 85-44m74 32 62-32 63 32m-138 17 60 31 53-28"/></g>
+<g fill="#ff6824"><circle cx="38" cy="78" r="4"/><circle cx="397" cy="105" r="4"/><circle cx="372" cy="125" r="4"/></g>
+<g fill="white" stroke="#aba9a4" stroke-width="1.4"><circle cx="65" cy="139" r="4"/><circle cx="389" cy="40" r="4"/><circle cx="119" cy="25" r="4"/></g>
+<g transform="translate(222 120)"><use href="#face" y="16" fill="#8c7963" opacity=".38" filter="url(#blur)"/><use href="#chip"/><use href="#chip" y="-25"/><use href="#face" y="-37" fill="#ff5f18" opacity=".4" filter="url(#blur)"/><g transform="translate(0 -59)"><use href="#edge" fill="url(#hot)"/><use href="#face" fill="url(#top)" stroke="#ff722e"/><use href="#face" transform="scale(.9)" stroke="#ffc19b"/><g transform="matrix(.85 .44 -.85 .44 0 0)" stroke="white" stroke-width="6" stroke-linecap="round"><path d="M13-13C9-23-14-22-14-10S15-6 15 9  -10 23 -15 13M0-26V26"/></g></g></g></svg>

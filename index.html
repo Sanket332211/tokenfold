@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tokenfold — LLM cost optimizer</title>
+    <meta
+      name="description"
+      content="Compare model prices, prompt caching, batches and routing to estimate your AI spend."
+    />
+    <link rel="icon" href="./fold.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="./"
+          ><img width="33" height="33" src="./fold.svg" alt="" />Tokenfold</a
+        ><span class="by">by Meterline</span>
+        <nav>
+          <button id="how">How it works</button
+          ><button id="sources">Pricing data</button
+          ><button class="outline" id="sample">
+            Sample report <i data-lucide="arrow-up-right"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <footer class="wrap">
+      <span>Tokenfold by Meterline</span><button id="faq">FAQ & privacy</button
+      ><a href="https://github.com/Sanket332211/tokenfold">GitHub ↗</a>
+    </footer>
+    <dialog>
+      <button class="close" aria-label="Close">×</button>
+      <section></section>
+    </dialog>
+    <script type="module" src="./src/app.ts"></script>
+  </body>
+</html>
