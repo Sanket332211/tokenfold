@@ -5,7 +5,7 @@ import {
   tasks,
   type Model,
   type Line,
-} from "./catalog";
+} from "./catalog.js";
 export function price(m: Model, l: Line) {
   const base = (l.requests * (l.input * m.input + l.output * m.output)) / 1e6;
   const prefix = Math.floor((l.input * l.prefix) / 100);

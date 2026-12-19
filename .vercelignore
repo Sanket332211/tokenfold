@@ -1,0 +1,14 @@
+.env*
+*.sqlite*
+.tmp*
+*.log
+audit/
+media/
+brief.pdf
+form.html
+*.md
+.github/
+*.test.ts
+smoke.mjs
+reference.ts
+dist/

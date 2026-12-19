@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { models, tasks, qualities } from "./catalog";
+import { models, tasks, qualities } from "./catalog.js";
 const percent = z.int().min(0).max(100);
 export const line = z.strictObject({
   model: z.enum(models.map((m) => m.name)),

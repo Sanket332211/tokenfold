@@ -4,7 +4,7 @@ Tokenfold helps engineers and founders break a monthly LLM bill into workloads a
 
 [Live calculator](https://sanket332211.github.io/tokenfold/) · [Sample report](https://sanket332211.github.io/tokenfold/#sample) · [Demo video](https://raw.githubusercontent.com/Sanket332211/tokenfold/main/media/demo.mp4) · [Automated checks](https://github.com/Sanket332211/tokenfold/actions)
 
-**Deployment scope.** GitHub Pages runs the manual calculator and shareable workload fragments. The Node edition adds AI extraction, SQLite persistence, email, unique snapshot links and dynamic preview cards. The demo shows the local server including its no-key fallback. Live provider delivery requires credentials. Customer research and multi-day history are incomplete.
+**Deployment scope.** GitHub Pages runs the manual calculator and shareable workload fragments. The Node edition adds AI extraction, durable storage, email, unique snapshot links and dynamic preview cards. The demo shows the local server including its no-key fallback. A local Gemini request returned two validated workloads. Production AI and mail require host credentials. Customer research and multi-day history are incomplete.
 
 ![Workload editor with real-time spend](media/calculator.png)
 ![Server report with optional email](media/report.png)
@@ -25,7 +25,7 @@ Open http://localhost:3000. The dev command builds once and starts the server. R
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set the values locally. Use `npm run build` then `node --env-file=.env --import tsx server.ts` to load that file. Both npm start and npm run dev automatically load .env when present. Exported settings take precedence. Open the port printed by the server.
+Copy `.env.example` to `.env` and set the values locally. Use `npm run build` then `node --env-file=.env --import tsx local.ts` to load that file. Both npm start and npm run dev automatically load .env when present. Exported settings take precedence. Open the port printed by the server.
 
 | Variable | Purpose |
 |---|---|
@@ -38,6 +38,12 @@ Copy `.env.example` to `.env` and set the values locally. Use `npm run build` th
 | RESEND_API_KEY, MAIL_FROM | Resend key and sender on a verified domain |
 
 ## Deploy
+
+### Vercel
+
+Use the Vite preset and import this repository. The serverless entry point is api/index.ts. Connect a **private** Vercel Blob store to production with BLOB_READ_WRITE_TOKEN and add GEMINI_API_KEY as a sensitive production environment variable. Add RESEND_API_KEY and MAIL_FROM for transactional mail. PUBLIC_URL can override the production domain. Redeploy after configuring secrets. Avoid exposing the server credentials with a VITE_ prefix. A missing private store disables server-side operations. The calculator still supports fragment links.
+
+### Persistent Node hosting
 
 For full functionality connect this repo as a Render Blueprint using [render.yaml](render.yaml). Review the paid instance and disk before provisioning. Supply the three secret settings, confirm the proxy topology and use the service URL. Alternatively use a single Node host with a persistent volume, install dev dependencies for tsx, build and run `npm start`. Check /api/reports with a real calculation, visit the link in another browser, and test delivery to an inbox you own. Without mail credentials the lead is saved with sent=0. There is no background retry or alert scheduler.
 

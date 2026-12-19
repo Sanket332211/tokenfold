@@ -13,7 +13,7 @@ test("server contracts with isolated SQLite and mock provider responses", async 
     MAIL_FROM: "test@example.org",
     PUBLIC_URL: "https://example.org",
   });
-  const { server } = await import("./server");
+  const { server } = await import("./local");
   t.after(() => {
     server.close();
   });
