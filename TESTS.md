@@ -27,3 +27,7 @@ The server contracts suite uses an ephemeral port, in-memory SQLite and intercep
 4. Rotating IPs cannot exceed 90 daily reservations. The prompt size is bounded.
 
 Run individual suites with `npx tsx --test api.test.ts` or `npx tsx --test engine.test.ts`. Run lint and type checks with `npm run lint` and `npm run check`. CI builds the frontend after these checks. Real provider acceptance and inbox placement require separately configured integration checks.
+
+## Live checks
+
+Run `node smoke.mjs` with Chrome installed to edit a synthetic workload at 390 px, reload, add Google, calculate and open the share URL in a clean context. It checks totals, width and the sample page. The post-deploy mobile job runs Lighthouse on the public URL and uploads its JSON. Read all three scores in the job summary. The audit reports variability rather than gating the release on a single measurement.

@@ -35,3 +35,21 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: pages
+  mobile:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Audit deployed mobile experience
+        run: |
+          npx lighthouse https://sanket332211.github.io/tokenfold/ --only-categories=performance,accessibility,best-practices --chrome-flags="--headless --no-sandbox" --output=json --output-path=./audit.json --quiet
+          node -e "const l=require('./audit.json'); if(l.runtimeError)throw Error(l.runtimeError.message); for(const c of Object.values(l.categories))console.log(c.id,Math.round(100*c.score))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: audit.json
