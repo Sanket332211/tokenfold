@@ -301,7 +301,7 @@ ${ai ? `<section class="card"><h2>Describe your workload</h2>${staticSite ? "<p>
     }
   };
   estimate();
-  icons();
+  if (review) icons();
 }
 function results(r: Report, id?: string) {
   const high = r.saving > 1000,

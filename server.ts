@@ -161,19 +161,17 @@ app.get("/card/:id.png", (req, res) => {
   const data = load(req.params.id);
   if (!data) return res.sendStatus(404);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#092d2c"/><g font-family="Arial" fill="white"><text x="80" y="115" font-size="46">Tokenfold   /   Meterline</text><text x="80" y="350" font-size="88" fill="#79f2c4">$${Math.round(data.saving * 12).toLocaleString("en-US")}</text><text x="80" y="450" font-size="50">potential annual LLM savings</text></g></svg>`;
-  res
-    .type("png")
-    .send(
-      new Resvg(svg, {
-        font: {
-          fontFiles: [
-            "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-          ],
-        },
-      })
-        .render()
-        .asPng(),
-    );
+  res.type("png").send(
+    new Resvg(svg, {
+      font: {
+        fontFiles: [
+          "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+        ],
+      },
+    })
+      .render()
+      .asPng(),
+  );
 });
 app.get("/r/:id", (req, res) => {
   const data = load(req.params.id);
@@ -186,4 +184,6 @@ app.get("/r/:id", (req, res) => {
   );
 });
 app.use(express.static("dist"));
-app.listen(port, () => console.log("Tokenfold running on " + origin));
+export const server = app.listen(port, () =>
+  console.log("Tokenfold running on " + origin),
+);
