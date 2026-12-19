@@ -155,7 +155,7 @@ function estimate() {
   const panel = $("#estimate");
   if (review || !$<HTMLFormElement>("#work").checkValidity()) {
     panel.innerHTML =
-      "<h2 class="title">Monthly estimate</h2><p>" +
+      "<h2 class=title>Monthly estimate</h2><p>" +
       (review
         ? "Review inferred values, then confirm to see prices."
         : "Complete all fields to update the estimate.") +
@@ -407,4 +407,3 @@ async function start() {
 }
 window.onhashchange = start;
 start();
-

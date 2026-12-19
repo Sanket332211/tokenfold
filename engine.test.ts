@@ -16,7 +16,13 @@ test("batch on net cost only", () => {
   near(r.batch, (10400 - 3320) * 0.1);
 });
 test("no unsupported batch discount", () =>
-  near(price(models[15], example).batch, 0));
+  near(
+    price(
+      models.find((m) => m.provider === "DeepSeek")!,
+      example,
+    ).batch,
+    0,
+  ));
 test("replacement and routing never stack", () => {
   for (const model of models)
     for (const task of tasks)
